@@ -1,0 +1,8 @@
+me\starwaves\commands\StarWavesCommand.class
+me\starwaves\tasks\TelescopeTask.class
+me\starwaves\RewardManager.class
+me\starwaves\listeners\BookListener.class
+me\starwaves\listeners\HeadListener.class
+me\starwaves\StarWavesPlugin.class
+me\starwaves\listeners\AchievementListener.class
+me\starwaves\listeners\RewardGuiListener.class

@@ -1,0 +1,71 @@
+# ============================================
+# StarWaves Adventures Plugin 설정 파일
+# ============================================
+
+# 메시지 설정 (&로 색상 코드 사용 가능)
+messages:
+  already_found: "&a이미 찾은 머리입니다!"
+  head_found: "&6[StarWaves] &e머리를 발견했습니다! &7({current}/{total})"
+  telescope_complete: "&6[StarWaves] &e서로 망원경으로 바라봤습니다!"
+  book_complete: "&6[StarWaves] &e죄명을 기록하고 서명했습니다!"
+  reward_given: "&6[StarWaves] &a보상을 받았습니다!"
+
+# 망원경 감지 범위 (블록 단위)
+telescope_range: 100
+
+# ============================================
+# 발전 과제 완료 보상 설정
+#
+# experience: 지급할 경험치 (0이면 미지급)
+#
+# items: 지급할 아이템 목록
+#   - material: 아이템 종류 (대문자, 예: PAPER, DIAMOND)
+#     amount: 개수 (생략 시 1)
+#     display_name: 아이템 이름 (&색상코드 사용 가능, 생략 가능)
+#     custom_model_data: 커스텀 모델 데이터 번호 (생략 가능)
+#
+# commands: 보상 완료 시 콘솔에서 실행할 명령어
+#   {player} 는 플레이어 이름으로 자동 치환됨
+#   예) "give {player} diamond 1"
+#       "eco give {player} 10000"  (경제 플러그인 사용 시)
+# ============================================
+rewards:
+  "starwaves:funya_head":
+    experience: 50
+    items: []
+    commands: []
+
+  "starwaves:maraeng_head":
+    experience: 50
+    items: []
+    commands: []
+
+  "starwaves:slippeo_head":
+    experience: 100
+    items: []
+    commands: []
+
+  "starwaves:telescope_look":
+    experience: 30
+    items: []
+    commands: []
+
+  "starwaves:jail_crime":
+    experience: 30
+    items: []
+    commands: []
+
+# ============================================
+# 등록된 머리 목록
+# /starwaves register 명령어로 자동 추가됨
+# 직접 수동으로 추가하는 것도 가능:
+#
+# registered_heads:
+#   - world: "world"
+#     x: 100
+#     y: 64
+#     z: 200
+#     advancement: "starwaves:funya_head"
+#     criteria: "find_head_1"
+# ============================================
+registered_heads: []

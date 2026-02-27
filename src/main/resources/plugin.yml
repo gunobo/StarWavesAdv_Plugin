@@ -1,0 +1,18 @@
+name: StarWavesAdv
+version: 1.0.0
+main: me.starwaves.StarWavesPlugin
+api-version: '1.21'
+description: StarWaves Adventures 커스텀 발전 과제 플러그인
+authors: [StarWaves]
+
+commands:
+  starwavesadv:
+    description: StarWaves 관리자 명령어
+    usage: /starwaves <register|list|remove|reload>
+    permission: starwaves.admin
+    tab-completer: me.starwaves.commands.StarWavesCommand
+
+permissions:
+  starwaves.admin:
+    description: StarWaves 관리자 명령어 사용 권한
+    default: op
