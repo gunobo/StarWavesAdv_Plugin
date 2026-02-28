@@ -4,6 +4,7 @@ import me.starwaves.commands.StarWavesCommand;
 import me.starwaves.listeners.AchievementListener;
 import me.starwaves.listeners.BookListener;
 import me.starwaves.listeners.HeadListener;
+import me.starwaves.listeners.NpcListener;
 import me.starwaves.listeners.RewardGuiListener;
 import me.starwaves.tasks.TelescopeTask;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -26,6 +27,15 @@ public class StarWavesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new BookListener(this), this);
         getServer().getPluginManager().registerEvents(new RewardGuiListener(this), this);
         getServer().getPluginManager().registerEvents(new AchievementListener(this, rewardManager), this);
+
+        // Citizens 소프트 의존성 - 설치돼 있을 때만 NPC 리스너 등록
+        if (getServer().getPluginManager().getPlugin("Citizens") != null) {
+            getServer().getPluginManager().registerEvents(new NpcListener(this), this);
+            getLogger().info("Citizens 연동 활성화됨.");
+        } else {
+            getLogger().warning("Citizens 플러그인을 찾을 수 없습니다. NPC 연동이 비활성화됩니다.");
+        }
+
         // 망원경 감지 태스크 (20틱 = 1초마다 실행)
         telescopeTask = new TelescopeTask(this).runTaskTimer(this, 20L, 20L);
 
