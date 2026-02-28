@@ -49,10 +49,19 @@ Minecraft **1.21.8** Paper 서버용 커스텀 발전 과제 관리 플러그인
 | `/starwavesadv listcrime` | 등록된 죄명 블록 목록 확인 |
 | `/starwavesadv removecrime [번호]` | 번호 또는 바라보는 위치로 등록 제거 |
 
+### Citizens NPC 관련
+
+| 명령어 | 설명 |
+|--------|------|
+| `/starwavesadv registernpc <npc_id> <발전과제_id> <기준_id>` | NPC ID를 발전 과제에 등록 |
+| `/starwavesadv listnpc` | 등록된 NPC 목록 확인 |
+| `/starwavesadv removenpc <번호>` | 번호로 NPC 등록 제거 |
+
 ### 기타
 
 | 명령어 | 설명 |
 |--------|------|
+| `/starwavesadv rewardedit` | 보상 GUI 열기 |
 | `/starwavesadv reload` | config.yml 재로드 |
 
 ### 사용 예시
@@ -65,13 +74,61 @@ Minecraft **1.21.8** Paper 서버용 커스텀 발전 과제 관리 플러그인
 # 죄명 블록 등록 (어떤 블록이든 가능)
 /starwavesadv registercrime starwaves:jail_crime sign_the_book
 
+# NPC 등록
+/starwavesadv registernpc 1 starwaves:slippeo_head find_skin
+
 # 목록 확인
 /starwavesadv list
 /starwavesadv listcrime
+/starwavesadv listnpc
 
 # 번호로 제거
 /starwavesadv remove 1
 /starwavesadv removecrime 1
+/starwavesadv removenpc 1
+```
+
+---
+
+## Citizens NPC 명령어
+
+> Citizens 플러그인이 설치된 경우에만 사용 가능합니다.
+
+### NPC 생성 · 관리
+
+| 명령어 | 설명 |
+|--------|------|
+| `/npc create <이름>` | NPC 생성 (현재 위치에 스폰) |
+| `/npc create <이름> --type <종류>` | 특정 타입으로 NPC 생성 (기본값: PLAYER) |
+| `/npc remove` | 선택된 NPC 제거 |
+| `/npc select` | 가장 가까운 NPC 선택 |
+| `/npc id` | 선택된 NPC의 ID 확인 |
+| `/npc list` | 모든 NPC 목록 |
+| `/npc tp` | 선택된 NPC 위치로 텔레포트 |
+| `/npc tphere` | 선택된 NPC를 내 위치로 이동 |
+
+### NPC 외형 설정
+
+| 명령어 | 설명 |
+|--------|------|
+| `/npc rename <이름>` | NPC 이름 변경 |
+| `/npc skin <플레이어명>` | NPC 스킨을 특정 플레이어로 설정 |
+| `/npc look` | NPC가 플레이어를 바라보게 설정 |
+
+### StarWavesAdv 연동 순서
+
+```
+1. NPC 생성
+   /npc create 슬리뻐님
+   /npc skin SlippeO       ← 슬리뻐님 Minecraft 아이디
+
+2. NPC ID 확인
+   /npc id                 ← 예: ID = 3
+
+3. StarWavesAdv에 등록
+   /starwavesadv registernpc 3 starwaves:slippeo_head find_skin
+
+4. 플레이어가 NPC 우클릭 → 발전 과제 완료
 ```
 
 ---
@@ -144,6 +201,7 @@ StarWavesAdv/
     │   ├── listeners/
     │   │   ├── HeadListener.java         # 머리 블록 클릭 감지
     │   │   ├── CrimeListener.java        # 죄명 블록 클릭 + 채팅 입력 감지
+    │   │   ├── NpcListener.java          # Citizens NPC 우클릭 감지
     │   │   ├── AchievementListener.java  # 발전 과제 완료 이벤트 → 보상 연동
     │   │   └── RewardGuiListener.java    # 보상 GUI 처리
     │   └── tasks/
@@ -182,4 +240,4 @@ StarWavesAdv/
 - **비영리**: 상업적 목적으로 사용할 수 없습니다.
 - **변경금지**: 수정 및 2차 저작물 배포가 금지됩니다.
 
-Copyright (c) 2025-2026 StarWaves
+Copyright (c) 2025-2026 GGUNOBO

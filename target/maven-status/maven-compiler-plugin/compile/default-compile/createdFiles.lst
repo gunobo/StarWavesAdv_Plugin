@@ -1,3 +1,4 @@
+me\starwaves\listeners\NpcListener.class
 me\starwaves\commands\StarWavesCommand.class
 me\starwaves\tasks\TelescopeTask.class
 me\starwaves\RewardManager.class

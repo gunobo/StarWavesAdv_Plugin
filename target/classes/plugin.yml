@@ -4,13 +4,13 @@ main: me.starwaves.StarWavesPlugin
 api-version: '1.21'
 description: StarWaves Adventures 커스텀 발전 과제 플러그인
 authors: [StarWaves]
+softdepend: [Citizens]
 
 commands:
   starwavesadv:
     description: StarWaves 관리자 명령어
-    usage: /starwaves <register|list|remove|reload>
+    usage: /starwavesadv <register|list|remove|registercrime|listcrime|removecrime|registernpc|listnpc|removenpc|reload>
     permission: starwaves.admin
-    tab-completer: me.starwaves.commands.StarWavesCommand
 
 permissions:
   starwaves.admin:
