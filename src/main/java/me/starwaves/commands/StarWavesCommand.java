@@ -23,7 +23,7 @@ public class StarWavesCommand implements CommandExecutor, TabCompleter {
     static {
         ADV_CRITERIA.put("starwaves:funya_head",     List.of("find_head_1","find_head_2","find_head_3","find_head_4","find_head_5"));
         ADV_CRITERIA.put("starwaves:maraeng_head",   List.of("find_head_1","find_head_2","find_head_3","find_head_4","find_head_5"));
-        ADV_CRITERIA.put("starwaves:slippeo_head",   List.of("find_skin"));
+        ADV_CRITERIA.put("starwaves:slippeo_head",   List.of("find_skin_1","find_skin_2","find_skin_3"));
         ADV_CRITERIA.put("starwaves:telescope_look", List.of("look_together"));
         ADV_CRITERIA.put("starwaves:jail_crime",     List.of("sign_the_book"));
     }

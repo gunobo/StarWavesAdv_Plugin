@@ -23,7 +23,7 @@ Minecraft **1.21.8** Paper 서버용 커스텀 발전 과제 관리 플러그인
 |----|------|--------|
 | `starwaves:funya_head` | 푹냐인가? | 등록된 머리 5개 클릭 |
 | `starwaves:maraeng_head` | 떡국인가? | 등록된 머리 5개 클릭 |
-| `starwaves:slippeo_head` | 슬리뻐님 맞나? | 등록된 머리 1개 클릭 |
+| `starwaves:slippeo_head` | 슬리뻐님 맞나? | 등록된 NPC 3개 클릭 |
 | `starwaves:telescope_look` | 여긴 어디? 나는 누구? | 망원경 2인 동시 소지 |
 | `starwaves:jail_crime` | 당신! 죄명이 뭐야! | 등록된 블록 우클릭 + 채팅 입력 |
 
