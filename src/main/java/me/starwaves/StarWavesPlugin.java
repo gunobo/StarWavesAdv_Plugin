@@ -36,8 +36,8 @@ public class StarWavesPlugin extends JavaPlugin {
             getLogger().warning("Citizens 플러그인을 찾을 수 없습니다. NPC 연동이 비활성화됩니다.");
         }
 
-        // 망원경 감지 태스크 (20틱 = 1초마다 실행)
-        telescopeTask = new TelescopeTask(this).runTaskTimer(this, 20L, 20L);
+        // 망원경 감지 태스크 (5틱 = 0.25초마다 실행, 줌 유지 시간 정확하게 측정)
+        telescopeTask = new TelescopeTask(this).runTaskTimer(this, 20L, 5L);
 
         // 명령어 + 탭 자동완성 등록
         StarWavesCommand cmd = new StarWavesCommand(this);
