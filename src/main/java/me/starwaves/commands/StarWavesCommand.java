@@ -234,7 +234,7 @@ public class StarWavesCommand implements CommandExecutor, TabCompleter {
         List<Map<?, ?>> npcs = new ArrayList<>(plugin.getConfig().getMapList("registered_npcs"));
 
         for (Map<?, ?> npc : npcs) {
-            if ((int) npc.get("npc_id") == npcId) {
+            if (((Number) npc.get("npc_id")).intValue() == npcId) {
                 player.sendMessage(HeadListener.colorize("&cNPC ID &e" + npcId + " &c는 이미 등록돼 있습니다!"));
                 return true;
             }
@@ -280,9 +280,9 @@ public class StarWavesCommand implements CommandExecutor, TabCompleter {
 
     private boolean matchesLocation(Map<?, ?> data, Location loc) {
         return data.get("world").equals(loc.getWorld().getName())
-                && (int) data.get("x") == loc.getBlockX()
-                && (int) data.get("y") == loc.getBlockY()
-                && (int) data.get("z") == loc.getBlockZ();
+                && ((Number) data.get("x")).intValue() == loc.getBlockX()
+                && ((Number) data.get("y")).intValue() == loc.getBlockY()
+                && ((Number) data.get("z")).intValue() == loc.getBlockZ();
     }
 
     private Map<String, Object> buildLocationData(Location loc, String advId, String criteria) {

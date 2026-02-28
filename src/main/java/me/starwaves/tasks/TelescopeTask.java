@@ -27,11 +27,12 @@ public class TelescopeTask extends BukkitRunnable {
     public void run() {
         double range = plugin.getConfig().getDouble("telescope_range", 100.0);
 
-        // 스파이글라스를 주 손에 들고 있는 플레이어 목록
+        // 스파이글라스를 주 손에 들고 줌(우클릭 유지) 중인 플레이어 목록
         List<Player> scopeUsers = new ArrayList<>();
         Collection<? extends Player> online = plugin.getServer().getOnlinePlayers();
         for (Player player : online) {
-            if (player.getInventory().getItemInMainHand().getType() == Material.SPYGLASS) {
+            if (player.getInventory().getItemInMainHand().getType() == Material.SPYGLASS
+                    && player.isUsingItem()) {
                 scopeUsers.add(player);
             }
         }

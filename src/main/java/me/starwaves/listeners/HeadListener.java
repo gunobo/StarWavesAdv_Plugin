@@ -42,9 +42,9 @@ public class HeadListener implements Listener {
         List<Map<?, ?>> heads = plugin.getConfig().getMapList("registered_heads");
         for (Map<?, ?> head : heads) {
             if (!bw.equals(head.get("world"))) continue;
-            if ((int) head.get("x") != bx) continue;
-            if ((int) head.get("y") != by) continue;
-            if ((int) head.get("z") != bz) continue;
+            if (((Number) head.get("x")).intValue() != bx) continue;
+            if (((Number) head.get("y")).intValue() != by) continue;
+            if (((Number) head.get("z")).intValue() != bz) continue;
 
             String advId = (String) head.get("advancement");
             String criteria = (String) head.get("criteria");

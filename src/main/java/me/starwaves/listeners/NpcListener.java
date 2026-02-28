@@ -32,7 +32,7 @@ public class NpcListener implements Listener {
         for (Map<?, ?> npc : npcs) {
             Object idObj = npc.get("npc_id");
             if (idObj == null) continue;
-            if ((int) idObj != npcId) continue;
+            if (((Number) idObj).intValue() != npcId) continue;
 
             String advId    = (String) npc.get("advancement");
             String criteria = (String) npc.get("criteria");
@@ -56,7 +56,8 @@ public class NpcListener implements Listener {
 
         AdvancementProgress progress = player.getAdvancementProgress(adv);
 
-        if (progress.isDone()) {
+        // 이 criteria를 이미 찾은 경우
+        if (progress.getAwardedCriteria().contains(criteria)) {
             String msg = plugin.getConfig().getString("messages.npc_already_found",
                     "&a이미 찾은 NPC입니다!");
             player.sendMessage(HeadListener.colorize(msg));
@@ -65,8 +66,14 @@ public class NpcListener implements Listener {
 
         progress.awardCriteria(criteria);
 
+        // 현재 진행 상황 계산
+        int current = progress.getAwardedCriteria().size();
+        int total = adv.getCriteria().size();
+
         String msg = plugin.getConfig().getString("messages.npc_found",
-                "&6[StarWaves] &eNPC를 발견했습니다!");
+                "&6[StarWaves] &eNPC를 발견했습니다! &7({current}/{total})");
+        msg = msg.replace("{current}", String.valueOf(current))
+                 .replace("{total}", String.valueOf(total));
         player.sendMessage(HeadListener.colorize(msg));
     }
 }

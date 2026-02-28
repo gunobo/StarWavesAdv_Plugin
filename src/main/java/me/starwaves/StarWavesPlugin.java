@@ -2,7 +2,7 @@ package me.starwaves;
 
 import me.starwaves.commands.StarWavesCommand;
 import me.starwaves.listeners.AchievementListener;
-import me.starwaves.listeners.BookListener;
+import me.starwaves.listeners.CrimeListener;
 import me.starwaves.listeners.HeadListener;
 import me.starwaves.listeners.NpcListener;
 import me.starwaves.listeners.RewardGuiListener;
@@ -24,7 +24,7 @@ public class StarWavesPlugin extends JavaPlugin {
 
         // 이벤트 리스너 등록
         getServer().getPluginManager().registerEvents(new HeadListener(this), this);
-        getServer().getPluginManager().registerEvents(new BookListener(this), this);
+        getServer().getPluginManager().registerEvents(new CrimeListener(this), this);
         getServer().getPluginManager().registerEvents(new RewardGuiListener(this), this);
         getServer().getPluginManager().registerEvents(new AchievementListener(this, rewardManager), this);
 

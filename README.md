@@ -24,7 +24,7 @@ Minecraft **1.21.8** Paper 서버용 커스텀 발전 과제 관리 플러그인
 | `starwaves:funya_head` | 푹냐인가? | 등록된 머리 5개 클릭 |
 | `starwaves:maraeng_head` | 떡국인가? | 등록된 머리 5개 클릭 |
 | `starwaves:slippeo_head` | 슬리뻐님 맞나? | 등록된 NPC 3개 클릭 |
-| `starwaves:telescope_look` | 여긴 어디? 나는 누구? | 망원경 2인 동시 소지 |
+| `starwaves:telescope_look` | 여긴 어디? 나는 누구? | 망원경 2인 동시 줌 (우클릭 유지) |
 | `starwaves:jail_crime` | 당신! 죄명이 뭐야! | 등록된 블록 우클릭 + 채팅 입력 |
 
 ---
@@ -74,8 +74,10 @@ Minecraft **1.21.8** Paper 서버용 커스텀 발전 과제 관리 플러그인
 # 죄명 블록 등록 (어떤 블록이든 가능)
 /starwavesadv registercrime starwaves:jail_crime sign_the_book
 
-# NPC 등록
-/starwavesadv registernpc 1 starwaves:slippeo_head find_skin
+# NPC 등록 (slippeo_head는 NPC 3개를 각각 등록)
+/starwavesadv registernpc 1 starwaves:slippeo_head find_skin_1
+/starwavesadv registernpc 2 starwaves:slippeo_head find_skin_2
+/starwavesadv registernpc 3 starwaves:slippeo_head find_skin_3
 
 # 목록 확인
 /starwavesadv list
@@ -125,10 +127,12 @@ Minecraft **1.21.8** Paper 서버용 커스텀 발전 과제 관리 플러그인
 2. NPC ID 확인
    /npc id                 ← 예: ID = 3
 
-3. StarWavesAdv에 등록
-   /starwavesadv registernpc 3 starwaves:slippeo_head find_skin
+3. StarWavesAdv에 등록 (NPC 3개 각각 등록)
+   /starwavesadv registernpc 3 starwaves:slippeo_head find_skin_1
+   /starwavesadv registernpc 4 starwaves:slippeo_head find_skin_2
+   /starwavesadv registernpc 5 starwaves:slippeo_head find_skin_3
 
-4. 플레이어가 NPC 우클릭 → 발전 과제 완료
+4. 플레이어가 NPC 3개 우클릭 → 발전 과제 완료
 ```
 
 ---
@@ -180,6 +184,8 @@ messages:
   crime_announce: "&6[StarWaves] &f{player}&e의 죄목: &f{crime}"
   crime_complete: "&6[StarWaves] &e죄명을 고백했습니다!"
   crime_already_done: "&a이미 죄명을 고백했습니다!"
+  npc_found: "&6[StarWaves] &eNPC를 발견했습니다! &7({current}/{total})"
+  npc_already_found: "&a이미 찾은 NPC입니다!"
   reward_given: "&6[StarWaves] &a보상을 받았습니다!"
 ```
 
