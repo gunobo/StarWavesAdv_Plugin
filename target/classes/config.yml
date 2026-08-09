@@ -12,8 +12,8 @@ messages:
   crime_announce: "&6[StarWaves] &f{player}&e의 죄목: &f{crime}"
   crime_complete: "&6[StarWaves] &e죄명을 고백했습니다!"
   crime_already_done: "&a이미 죄명을 고백했습니다!"
-  npc_found: "&6[StarWaves] &eNPC를 발견했습니다!"
-  npc_already_found: "&a이미 찾은 NPC입니다!"
+  npc_found: "&6[StarWaves] &eNPC를 발견했습니다! &6[&e{current}&6/&e{total}&6]"
+  npc_already_found: "&6[StarWaves] &a이미 찾은 NPC입니다!"
   reward_given: "&6[StarWaves] &a보상을 받았습니다!"
 
 # 망원경 감지 범위 (블록 단위)

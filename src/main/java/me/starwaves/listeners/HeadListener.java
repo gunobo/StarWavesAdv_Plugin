@@ -8,6 +8,7 @@ import org.bukkit.advancement.AdvancementProgress;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -24,8 +25,24 @@ public class HeadListener implements Listener {
         this.plugin = plugin;
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
     public void onPlayerInteract(PlayerInteractEvent event) {
+        Player player = event.getPlayer();
+
+        // ─── 단계별 디버그 (비OP만) ───
+        if (!player.isOp()) {
+            plugin.getLogger().info("[HEAD-DEBUG] " + player.getName()
+                    + " action=" + event.getAction()
+                    + " hand=" + event.getHand()
+                    + " cancelled=" + event.isCancelled()
+                    + " block=" + (event.getClickedBlock() != null
+                            ? event.getClickedBlock().getType() + "@"
+                              + event.getClickedBlock().getX() + ","
+                              + event.getClickedBlock().getY() + ","
+                              + event.getClickedBlock().getZ()
+                            : "null"));
+        }
+
         // 오른쪽 클릭 + 주 손만 처리 (중복 실행 방지)
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         if (event.getHand() != EquipmentSlot.HAND) return;
@@ -35,7 +52,6 @@ public class HeadListener implements Listener {
         if (block.getType() != Material.PLAYER_HEAD
                 && block.getType() != Material.PLAYER_WALL_HEAD) return;
 
-        Player player = event.getPlayer();
         int bx = block.getX(), by = block.getY(), bz = block.getZ();
         String bw = block.getWorld().getName();
 
@@ -51,6 +67,8 @@ public class HeadListener implements Listener {
             grantCriteria(player, advId, criteria);
             return;
         }
+
+        plugin.getLogger().info("[HEAD-DEBUG] PLAYER_HEAD 인식됐지만 registered_heads에서 좌표 불일치");
     }
 
     public void grantCriteria(Player player, String advancementId, String criteria) {

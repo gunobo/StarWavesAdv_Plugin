@@ -42,10 +42,10 @@ public class TelescopeTask extends BukkitRunnable {
         Collection<? extends Player> online = plugin.getServer().getOnlinePlayers();
 
         // 현재 줌 중인 플레이어 UUID 수집 + 시작 시간 기록
+        // getActiveItem()이 SPYGLASS이면 우클릭 유지(줌) 상태
         Set<UUID> currentlyZooming = new HashSet<>();
         for (Player player : online) {
-            if (player.getInventory().getItemInMainHand().getType() == Material.SPYGLASS
-                    && player.isUsingItem()) {
+            if (player.getActiveItem().getType() == Material.SPYGLASS) {
                 UUID uuid = player.getUniqueId();
                 currentlyZooming.add(uuid);
                 zoomStartTimes.putIfAbsent(uuid, now);

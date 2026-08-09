@@ -1,6 +1,8 @@
 package me.starwaves.listeners;
 
+import io.papermc.paper.event.player.AsyncChatEvent;
 import me.starwaves.StarWavesPlugin;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.advancement.Advancement;
@@ -11,7 +13,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
-import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 
@@ -81,14 +82,14 @@ public class CrimeListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
-    public void onChat(AsyncPlayerChatEvent event) {
+    public void onChat(AsyncChatEvent event) {
         Player player = event.getPlayer();
         if (!waitingPlayers.containsKey(player.getUniqueId())) return;
 
         waitingPlayers.remove(player.getUniqueId());
         event.setCancelled(true); // 채팅 메시지를 일반 채팅에 표시하지 않음
 
-        String crime = event.getMessage();
+        String crime = PlainTextComponentSerializer.plainText().serialize(event.message());
 
         // advancement 처리는 메인 스레드에서 실행
         Bukkit.getScheduler().runTask(plugin, () -> {
